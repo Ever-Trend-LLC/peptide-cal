@@ -18,6 +18,8 @@ SITE_URL = "https://peptidecalculatorpro.org"   # <- your production domain, no 
 SITE_NAME = "Peptide Calculator Pro"
 SITE_ALT = "Peptide Calculator"
 UPDATED = "2026-10-03"
+# Public IndexNow ownership key, served at /<key>.txt. Not a secret.
+INDEXNOW_KEY = "2fa8a68f17596018cb0c33e761fd5f3e"
 BLOG_PUBLISHED = "2026-10-17"
 BLOG_UPDATED = "2026-11-08"
 
@@ -685,6 +687,7 @@ def main():
         print("built", page["path"])
     (DIST / "robots.txt").write_text(
         "User-agent: *\nAllow: /\n\nSitemap: %s/sitemap.xml\n" % SITE_URL, encoding="utf-8")
+    (DIST / (INDEXNOW_KEY + ".txt")).write_text(INDEXNOW_KEY, encoding="utf-8")
     urls = "".join(
         "  <url><loc>%s%s</loc><lastmod>%s</lastmod><priority>%s</priority></url>\n"
         % (SITE_URL, p["path"], p.get("updated", UPDATED), p["priority"]) for p in PAGES)

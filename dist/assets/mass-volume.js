@@ -2,9 +2,10 @@ export function convertMassVolume(direction, value, unit, basis, rate) {
   if (![value, rate].every(n => Number.isFinite(n) && n > 0)) throw new RangeError('Enter positive, finite numbers greater than zero.');
   if (!['concentration', 'density'].includes(basis)) throw new RangeError('Choose a valid relationship.');
   if (!['mass-to-volume', 'volume-to-mass'].includes(direction)) throw new RangeError('Choose a valid calculation.');
-  if (!['mg', 'g'].includes(unit)) throw new RangeError('Choose mg or g.');
+  if (!['mcg', 'mg', 'g'].includes(unit)) throw new RangeError('Choose mcg, mg or g.');
   const massRate = basis === 'concentration' ? rate : rate * 1000;
-  const result = direction === 'mass-to-volume' ? (unit === 'g' ? value * 1000 : value) / massRate : value * massRate / (unit === 'g' ? 1000 : 1);
+  const mgPerUnit = {mcg: 0.001, mg: 1, g: 1000}[unit];
+  const result = direction === 'mass-to-volume' ? (value * mgPerUnit) / massRate : value * massRate / mgPerUnit;
   if (!Number.isFinite(result) || result <= 0) throw new RangeError('The result is outside the supported numeric range.');
   return result;
 }
@@ -35,11 +36,11 @@ if (root) {
     if (!value.value || !rate.value) { result.textContent = '—'; formula.textContent = 'Enter an amount and a known concentration or density.'; return; }
     try {
       const amount = Number(value.value), known = Number(rate.value);
-      const output = convertMassVolume(direction.value, amount, unit.value, basis.value, known);
+      const output = convertMassVolume(direction.value, amount, reverse ? 'mg' : unit.value, basis.value, known);
       const rateUnit = density ? 'g/mL' : 'mg/mL';
       result.textContent = `${fmt(output)} ${reverse ? 'mg' : 'mL'}`;
       const amountText = reverse ? `${fmt(amount)} mL` : `${fmt(amount)} ${unit.value}`;
-      const massText = !reverse && unit.value === 'g' ? `${fmt(amount * 1000)} mg` : amountText;
+      const massText = !reverse && unit.value !== 'mg' ? `${fmt(unit.value === 'g' ? amount * 1000 : amount / 1000)} mg` : amountText;
       const rateText = density ? `${fmt(known * 1000)} mg/mL` : `${fmt(known)} mg/mL`;
       formula.textContent = reverse
         ? `${amountText} × ${rateText} = ${fmt(output)} mg${density ? ` (${fmt(known)} ${rateUnit})` : ''}`

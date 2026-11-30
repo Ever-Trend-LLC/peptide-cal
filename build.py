@@ -43,12 +43,16 @@ CALCULATOR_NAV = [
 ]
 
 CALCULATOR_GROUPS = [
-    ("Peptide Calculators", CALCULATOR_NAV[:6]),
-    ("Solutions & Conversions", CALCULATOR_NAV[6:9]),
-    ("Research & Other Tools", CALCULATOR_NAV[9:]),
+    ("Peptide Calculators", CALCULATOR_NAV[:6] + CALCULATOR_NAV[8:9]),
+    ("Solutions & Conversions", CALCULATOR_NAV[6:7]),
+    ("Research & Other Tools", CALCULATOR_NAV[9:] + CALCULATOR_NAV[7:8]),
 ]
 
 PAGES = [
+    {'path': '/tirzepatide-peptide-calculator/', 'src': 'tirzepatide.html', 'title': 'Tirzepatide Dosage Calculator: Convert mg to mcg', 'description': 'Convert a known tirzepatide amount and verify labeled strengths. Learn why ready-to-use solutions do not require reconstitution.', 'crumb': 'Tirzepatide Dosage Calculator', 'priority': '0.8', 'updated': '2026-11-29'},
+    {'path': '/peptide-dosage-chart/', 'src': 'dosage-chart.html', 'title': 'Peptide Dosage Chart: mg/mL and U-100 Conversion Table', 'description': 'Compare theoretical concentrations, syringe-scale equivalents and vial yields for sample vial sizes.', 'crumb': 'Peptide Dosage Chart', 'priority': '0.8', 'updated': '2026-11-29'},
+    {'path': '/iu-to-mcg-calculator/', 'src': 'iu-to-mcg.html', 'title': 'IU to mcg Calculator: Vitamin D Conversion Chart', 'description': 'Convert vitamin D IU to mcg, or mcg to IU, with a vitamin D reference table.', 'crumb': 'IU to mcg Calculator', 'priority': '0.8', 'updated': '2026-11-29'},
+
     {
         "path": "/",
         "src": "home.html",
@@ -95,7 +99,7 @@ PAGES = [
     {
         "path": "/peptide-dilution-calculator/",
         "src": "dilution.html",
-        "title": "Peptide Dilution Calculator: C1V1 = C2V2 for Vials",
+        "title": "Peptide Dilution and Mixing Calculator: C1V1 = C2V2",
         "description": ("Peptide dilution calculator: find how much stock solution and diluent to mix for "
                         "a weaker mg/mL or mcg/mL strength, and see your dose in units before and after."),
         "crumb": "Peptide Dilution Calculator",
@@ -106,7 +110,7 @@ PAGES = [
     {
         "path": "/peptide-concentration-calculator/",
         "src": "concentration.html",
-        "title": "Peptide Concentration Calculator: mg/mL, mcg & Molarity",
+        "title": "Peptide Concentration Calculator: mg/mL & mcg/mL",
         "description": ("Peptide concentration calculator: convert peptide mg and mL into mg/mL, mcg/mL, "
                         "mcg per syringe unit, % w/v and mM or µM from the molecular weight."),
         "crumb": "Peptide Concentration Calculator",
@@ -117,8 +121,8 @@ PAGES = [
     {
         "path": "/mg-to-ml-calculator/",
         "src": "mg-to-ml.html",
-        "title": "Convert mg to mL – Calculator for Mass, Volume & Concentration",
-        "description": "Convert mg to mL, or mL to mg, using a known concentration or density. See the formulas, worked examples and why mass and volume cannot convert directly.",
+        "title": 'mg to mL Calculator: mg, g and mcg to mL',
+        "description": "Convert mcg, mg or g to mL, or mL to mg, using a known concentration or density. See the formulas, worked examples and why mass and volume cannot convert directly.",
         "crumb": "mg to mL Calculator",
         "app": "Mass and Volume Calculator",
         "category": "EducationalApplication",
@@ -128,7 +132,7 @@ PAGES = [
     {
         "path": "/bac-water-calculator/",
         "src": "bac-water.html",
-        "title": "BAC Water Calculator – mg/mL, mcg per Unit & Diluent Volume",
+        "title": 'Peptide BAC Water Calculator: Concentration & Dilution',
         "description": "BAC water calculator: convert peptide mass and diluent volume into mg/mL, mcg per unit and a target-concentration volume, plus mg/mcg and mL/µL conversions.",
         "crumb": "BAC Water Calculator",
         "app": "BAC Water Calculator",

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="560" viewBox="0 0 480 560" role="img" aria-labelledby="title desc">
+<title id="title">Vitamin D: IU to mcg</title><desc id="desc">1000 IU divided by 40 IU per mcg equals 25 mcg.</desc>
+<rect width="480" height="560" rx="22" fill="#eaf4f9"/>
+<g font-family="system-ui, sans-serif" fill="#182842">
+<text x="28" y="54" font-size="28" font-weight="700">Vitamin D: IU to mcg</text>
+<rect x="28" y="78" width="424" height="125.333" rx="12" fill="#fff" stroke="#adc5d7"/>
+<text x="48" y="128.667" font-size="22" fill="#415b77">Label amount</text><text x="48" y="168.667" font-size="30" font-weight="700" fill="#126573">1,000 IU</text>
+<rect x="28" y="215.333" width="424" height="125.333" rx="12" fill="#fff" stroke="#adc5d7"/>
+<text x="48" y="266" font-size="22" fill="#415b77">Vitamin D factor</text><text x="48" y="306" font-size="30" font-weight="700" fill="#126573">÷ 40 IU per mcg</text>
+<rect x="28" y="352.667" width="424" height="125.333" rx="12" fill="#fff" stroke="#adc5d7"/>
+<text x="48" y="403.333" font-size="22" fill="#415b77">Result</text><text x="48" y="443.333" font-size="30" font-weight="700" fill="#126573">= 25 mcg</text>
+<text x="28" y="512" font-size="22">This factor applies</text>
+<text x="28" y="540" font-size="22">only to vitamin D.</text>
+</g>
+</svg>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="560" viewBox="0 0 480 560" role="img" aria-labelledby="title desc">
+<title id="title">From mg to mL</title><desc id="desc">2.5 mg divided by 5 mg per mL equals 0.5 mL.</desc>
+<rect width="480" height="560" rx="22" fill="#eaf4f9"/>
+<g font-family="system-ui, sans-serif" fill="#182842">
+<text x="28" y="54" font-size="28" font-weight="700">From mg to mL</text>
+<rect x="28" y="78" width="424" height="125.333" rx="12" fill="#fff" stroke="#adc5d7"/>
+<text x="48" y="128.667" font-size="22" fill="#415b77">Prescribed amount</text><text x="48" y="168.667" font-size="30" font-weight="700" fill="#126573">2.5 mg</text>
+<rect x="28" y="215.333" width="424" height="125.333" rx="12" fill="#fff" stroke="#adc5d7"/>
+<text x="48" y="266" font-size="22" fill="#415b77">Labeled concentration</text><text x="48" y="306" font-size="30" font-weight="700" fill="#126573">÷ 5 mg/mL</text>
+<rect x="28" y="352.667" width="424" height="125.333" rx="12" fill="#fff" stroke="#adc5d7"/>
+<text x="48" y="403.333" font-size="22" fill="#415b77">Volume</text><text x="48" y="443.333" font-size="30" font-weight="700" fill="#126573">= 0.5 mL</text>
+<text x="28" y="512" font-size="22">Example only. Use the label</text>
+<text x="28" y="540" font-size="22">for your exact product.</text>
+</g>
+</svg>

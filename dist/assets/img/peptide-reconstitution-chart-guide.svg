@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="560" viewBox="0 0 480 560" role="img" aria-labelledby="title desc">
+<title id="title">Same mass, new volume</title><desc id="desc">5 mg at 1 and 2 mL final volume.</desc>
+<rect width="480" height="560" rx="22" fill="#eaf4f9"/>
+<g font-family="system-ui, sans-serif" fill="#182842">
+<text x="28" y="54" font-size="28" font-weight="700">Same mass, new volume</text>
+<rect x="28" y="78" width="424" height="194" rx="12" fill="#fff" stroke="#adc5d7"/>
+<text x="48" y="163" font-size="22" fill="#415b77">5 mg in 1 mL</text><text x="48" y="203" font-size="30" font-weight="700" fill="#126573">5 mg/mL</text>
+<rect x="28" y="284" width="424" height="194" rx="12" fill="#fff" stroke="#adc5d7"/>
+<text x="48" y="369" font-size="22" fill="#415b77">5 mg in 2 mL</text><text x="48" y="409" font-size="30" font-weight="700" fill="#126573">2.5 mg/mL</text>
+<text x="28" y="512" font-size="22">Twice the final volume,</text>
+<text x="28" y="540" font-size="22">half the concentration.</text>
+</g>
+</svg>

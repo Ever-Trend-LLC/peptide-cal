@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="560" viewBox="0 0 480 560" role="img" aria-labelledby="title desc">
+<title id="title">Wegovy injection by week</title><desc id="desc">Labeled once-weekly Wegovy injection schedule.</desc>
+<rect width="480" height="560" rx="22" fill="#eaf4f9"/>
+<g font-family="system-ui, sans-serif" fill="#182842">
+<text x="28" y="54" font-size="28" font-weight="700">Wegovy injection by week</text>
+<rect x="28" y="78" width="424" height="70.4" rx="12" fill="#fff" stroke="#adc5d7"/>
+<text x="48" y="121.2" font-size="22" fill="#415b77">Weeks 1–4</text><text x="432" y="122.2" font-size="25" font-weight="700" fill="#126573" text-anchor="end">0.25 mg</text>
+<rect x="28" y="160.4" width="424" height="70.4" rx="12" fill="#fff" stroke="#adc5d7"/>
+<text x="48" y="203.6" font-size="22" fill="#415b77">Weeks 5–8</text><text x="432" y="204.6" font-size="25" font-weight="700" fill="#126573" text-anchor="end">0.5 mg</text>
+<rect x="28" y="242.8" width="424" height="70.4" rx="12" fill="#fff" stroke="#adc5d7"/>
+<text x="48" y="286" font-size="22" fill="#415b77">Weeks 9–12</text><text x="432" y="287" font-size="25" font-weight="700" fill="#126573" text-anchor="end">1 mg</text>
+<rect x="28" y="325.2" width="424" height="70.4" rx="12" fill="#fff" stroke="#adc5d7"/>
+<text x="48" y="368.4" font-size="22" fill="#415b77">Weeks 13–16</text><text x="432" y="369.4" font-size="25" font-weight="700" fill="#126573" text-anchor="end">1.7 mg</text>
+<rect x="28" y="407.6" width="424" height="70.4" rx="12" fill="#fff" stroke="#adc5d7"/>
+<text x="48" y="450.8" font-size="22" fill="#415b77">Week 17+</text><text x="432" y="451.8" font-size="25" font-weight="700" fill="#126573" text-anchor="end">Maintenance</text>
+<text x="28" y="512" font-size="22">Maintenance depends on</text>
+<text x="28" y="540" font-size="22">indication and prescription.</text>
+</g>
+</svg>

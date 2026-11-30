@@ -46,12 +46,86 @@ CALCULATOR_GROUPS = [
     ("Peptide Calculators", CALCULATOR_NAV[:6] + CALCULATOR_NAV[8:9]),
     ("Solutions & Conversions", CALCULATOR_NAV[6:7]),
     ("Research & Other Tools", CALCULATOR_NAV[9:] + CALCULATOR_NAV[7:8]),
+    ("Charts & References", [
+        ("/peptide-reconstitution-chart/", "Reconstitution Chart"),
+        ("/peptide-dosage-chart/", "Peptide Dosage Chart"),
+        ("/tirzepatide-dosage-chart/", "Zepbound Vial Chart"),
+        ("/semaglutide-dosage-chart/", "Wegovy Injection Chart"),
+        ("/tirzepatide-peptide-calculator/", "Tirzepatide Calculator"),
+        ("/iu-to-mcg-calculator/", "IU to mcg Calculator"),
+    ]),
 ]
 
 PAGES = [
-    {'path': '/tirzepatide-peptide-calculator/', 'src': 'tirzepatide.html', 'title': 'Tirzepatide Dosage Calculator: Convert mg to mcg', 'description': 'Convert a known tirzepatide amount and verify labeled strengths. Learn why ready-to-use solutions do not require reconstitution.', 'crumb': 'Tirzepatide Dosage Calculator', 'priority': '0.8', 'updated': '2026-11-29'},
-    {'path': '/peptide-dosage-chart/', 'src': 'dosage-chart.html', 'title': 'Peptide Dosage Chart: mg/mL and U-100 Conversion Table', 'description': 'Compare theoretical concentrations, syringe-scale equivalents and vial yields for sample vial sizes.', 'crumb': 'Peptide Dosage Chart', 'priority': '0.8', 'updated': '2026-11-29'},
-    {'path': '/iu-to-mcg-calculator/', 'src': 'iu-to-mcg.html', 'title': 'IU to mcg Calculator: Vitamin D Conversion Chart', 'description': 'Convert vitamin D IU to mcg, or mcg to IU, with a vitamin D reference table.', 'crumb': 'IU to mcg Calculator', 'priority': '0.8', 'updated': '2026-11-29'},
+    {
+        "path": "/tirzepatide-peptide-calculator/",
+        "src": "tirzepatide.html",
+        "title": "Tirzepatide Dosage Calculator: mg to mcg and mL",
+        "description": "Convert tirzepatide from mg to mcg, find a volume in mL from a labeled concentration, and compare Mounjaro single-dose strengths.",
+        "crumb": "Tirzepatide Dosage Calculator",
+        "priority": "0.8",
+        "updated": "2026-11-30",
+        "medical_reviewer": False,
+        "image": "tirzepatide-peptide-calculator.png",
+        "script": "reference-conversions.js",
+    },
+    {
+        "path": "/peptide-dosage-chart/",
+        "src": "dosage-chart.html",
+        "title": "Peptide Dosage Chart: mg/mL and U-100 Conversion Table",
+        "description": "Compare example peptide concentrations, U-100 marks and theoretical portions per vial, with formulas and worked examples.",
+        "crumb": "Peptide Dosage Chart",
+        "priority": "0.8",
+        "updated": "2026-11-30",
+        "medical_reviewer": False,
+        "image": "peptide-dosage-chart.png",
+    },
+    {
+        "path": "/iu-to-mcg-calculator/",
+        "src": "iu-to-mcg.html",
+        "title": "IU to mcg Calculator: Vitamin D Conversion Chart",
+        "description": "Convert vitamin D between IU and mcg, see FDA label factors for vitamins A and E, or use another verified conversion factor.",
+        "crumb": "IU to mcg Calculator",
+        "priority": "0.8",
+        "updated": "2026-11-30",
+        "medical_reviewer": False,
+        "image": "iu-to-mcg-calculator.png",
+        "script": "reference-conversions.js",
+    },
+    {
+        "path": "/peptide-reconstitution-chart/",
+        "src": "peptide-reconstitution-chart.html",
+        "title": "Peptide Reconstitution Chart: Concentration by Vial Size",
+        "description": "Compare the concentration and mass per U-100 unit for 2, 5 and 10 mg examples at final volumes of 1 and 2 mL.",
+        "crumb": "Peptide Reconstitution Chart",
+        "priority": "0.8",
+        "updated": "2026-11-30",
+        "medical_reviewer": False,
+        "image": "peptide-reconstitution-chart.png",
+    },
+    {
+        "path": "/tirzepatide-dosage-chart/",
+        "src": "tirzepatide-dosage-chart.html",
+        "title": "Zepbound (Tirzepatide) Dosage Chart: Vial Strengths and Volumes",
+        "description": "Compare labeled Zepbound strengths, concentrations and dose volumes for 0.5 mL single-dose vials and 0.6 mL multi-dose containers.",
+        "crumb": "Zepbound (Tirzepatide) Dosage Chart",
+        "priority": "0.8",
+        "updated": "2026-11-30",
+        "medical_reviewer": False,
+        "image": "tirzepatide-dosage-chart.png",
+    },
+    {
+        "path": "/semaglutide-dosage-chart/",
+        "src": "semaglutide-dosage-chart.html",
+        "title": "Wegovy (Semaglutide) Injection Dosage Chart by Week",
+        "description": "See the U.S. label schedule for Wegovy injection by week, including weight-reduction maintenance options from week 17.",
+        "crumb": "Wegovy (Semaglutide) Dosage Chart",
+        "priority": "0.8",
+        "updated": "2026-11-30",
+        "medical_reviewer": False,
+        "image": "semaglutide-dosage-chart.png",
+        "script": "reference-conversions.js",
+    },
 
     {
         "path": "/",
@@ -306,7 +380,7 @@ TEMPLATE = """<!doctype html>
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{description}">
 <meta property="og:url" content="{url}">
-<meta name="twitter:card" content="summary">
+{social_image}
 <meta name="theme-color" content="#0b7a75">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/style.css?v={css_v}">
@@ -411,11 +485,12 @@ def build_schema(page, body, url):
         "description": page["description"], "isPartOf": {"@id": SITE_URL + "/#website"},
         "dateModified": page.get("updated", UPDATED), "inLanguage": "en",
         "author": {"@id": org_id}, "publisher": {"@id": org_id},
-        "medicalReviewer": {
+    }
+    if page.get("medical_reviewer", True):
+        page_node["medicalReviewer"] = {
             "@type": "Organization",
             "name": "Peptide Calculator Pro Medical Review Team",
-        },
-    }
+        }
     if page["path"] == "/":
         page_node["speakable"] = {
             "@type": "SpeakableSpecification",
@@ -545,6 +620,16 @@ def partners_html():
     return '    <div class="partners" aria-label="Partners">\n%s\n    </div>' % "\n".join(links)
 
 
+def social_image(page):
+    if not page.get("image"):
+        return '<meta name="twitter:card" content="summary">'
+    src = "%s/assets/img/social/%s" % (SITE_URL, page["image"])
+    return ('<meta property="og:image" content="%s">\n'
+            '<meta property="og:image:width" content="1200">\n'
+            '<meta property="og:image:height" content="630">\n'
+            '<meta name="twitter:card" content="summary_large_image">' % src)
+
+
 def render(page):
     body = (SRC / page["src"]).read_text(encoding="utf-8")
     body = re.sub(r"\{\{SYRINGE (\d+(?:\.\d+)?)\}\}", lambda m: syringe_svg(float(m.group(1))), body)
@@ -573,6 +658,7 @@ def render(page):
         crumbs = ('<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Peptide Calculator</a>%s '
                   '&rsaquo; <span>%s</span></nav>' % (parent, html.escape(page["crumb"])))
     return TEMPLATE.format(
+        social_image=social_image(page),
         title=html.escape(page["title"]), description=html.escape(page["description"]),
         url=url, site_name=SITE_NAME, og_type="article" if page.get("article") else "website",
         schema=build_schema(page, body, url), nav=nav,
@@ -582,6 +668,8 @@ def render(page):
                 if page["path"] == "/mg-to-ml-calculator/" else
                 '<script type="module" src="/assets/bac-water.mjs?v=%s"></script>' % asset_version("bac-water.mjs")
                 if page["path"] == "/bac-water-calculator/" else
+                '<script src="/assets/%s?v=%s" defer></script>' % (page["script"], asset_version(page["script"]))
+                if page.get("script") else
                 '<script src="/assets/calc.js?v=%s" defer></script>' % asset_version("calc.js") if page.get("app") else ""),
     )
 

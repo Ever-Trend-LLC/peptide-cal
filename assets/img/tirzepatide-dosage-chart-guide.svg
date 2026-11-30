@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="560" viewBox="0 0 480 560" role="img" aria-labelledby="title desc">
+<title id="title">Check the container</title><desc id="desc">Zepbound dose volumes by container type.</desc>
+<rect width="480" height="560" rx="22" fill="#eaf4f9"/>
+<g font-family="system-ui, sans-serif" fill="#182842">
+<text x="28" y="54" font-size="28" font-weight="700">Check the container</text>
+<rect x="28" y="78" width="424" height="125.333" rx="12" fill="#fff" stroke="#adc5d7"/>
+<text x="48" y="128.667" font-size="22" fill="#415b77">Single-dose vial</text><text x="48" y="168.667" font-size="30" font-weight="700" fill="#126573">0.5 mL per dose</text>
+<rect x="28" y="215.333" width="424" height="125.333" rx="12" fill="#fff" stroke="#adc5d7"/>
+<text x="48" y="266" font-size="22" fill="#415b77">Multi-dose vial</text><text x="48" y="306" font-size="30" font-weight="700" fill="#126573">0.6 mL per dose</text>
+<rect x="28" y="352.667" width="424" height="125.333" rx="12" fill="#fff" stroke="#adc5d7"/>
+<text x="48" y="403.333" font-size="22" fill="#415b77">KwikPen</text><text x="48" y="443.333" font-size="30" font-weight="700" fill="#126573">0.6 mL per dose</text>
+<text x="28" y="512" font-size="22">Do not swap volumes</text>
+<text x="28" y="540" font-size="22">between container types.</text>
+</g>
+</svg>

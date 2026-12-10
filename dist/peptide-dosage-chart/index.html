@@ -17,8 +17,9 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0b7a75">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/style.css?v=a5d15606">
+<link rel="stylesheet" href="/assets/style.css?v=3f61d0a4">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -34,19 +35,13 @@
         "url": "https://peptidecalculatorpro.org/assets/img/favicon.svg"
       },
       "sameAs": [
-        "https://smollaunch.com",
         "https://fazier.com/launches/peptidecalculatorpro.org",
-        "https://twelve.tools",
         "https://unitelist.com/product/peptidecalculatorpro",
-        "https://www.freeai.run",
         "https://findly.tools/peptide-calculator-pro?utm_source=peptide-calculator-pro",
-        "https://saascity.io",
         "https://newname.ai/badge?ref=peptide-calculator-pro",
-        "https://prolaunch.net",
         "https://shinylaunch.com/product/peptidecalculatorpro",
         "https://thekeytools.com/ai/peptidecalculatorpro",
         "https://devhub.best/projects/peptide-calculator?utm_source=badge",
-        "https://dododirectory.com",
         "https://huntfortools.com/tool/peptidecalculatorpro",
         "https://productwing.com/product/peptidecalculatorpro",
         "https://indielineup.com/product/peptide-calculator?ref=badge",
@@ -62,14 +57,6 @@
       "inLanguage": "en",
       "publisher": {
         "@id": "https://peptidecalculatorpro.org/#organization"
-      },
-      "potentialAction": {
-        "@type": "SearchAction",
-        "target": {
-          "@type": "EntryPoint",
-          "urlTemplate": "https://peptidecalculatorpro.org/?q={search_term_string}"
-        },
-        "query-input": "required name=search_term_string"
       }
     },
     {
@@ -108,6 +95,52 @@
           "position": 2,
           "name": "Peptide Dosage Chart",
           "item": "https://peptidecalculatorpro.org/peptide-dosage-chart/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://peptidecalculatorpro.org/peptide-dosage-chart/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Can I use the chart for a concentration outside the six examples?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Use the formulas or the peptide dosage calculator once you know the actual concentration. Avoid choosing the row that simply looks closest. A chart is convenient because its inputs are fixed; a calculator is useful precisely because the inputs can differ."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I work backward from a U-100 mark?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, if you know the concentration. Divide the mark by 100 to get mL, then multiply by mg/mL. For example, 10 units is 0.10 mL. At 2.5 mg/mL, that is 0.25 mg."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I use the chart for a blend?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Only if the total mass and example mass refer to the same thing: either one component or the whole blend. Don't divide the blend's total mass by an amount for one component."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why not list example amounts by peptide name?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A peptide name is not enough to determine an appropriate amount, and a conversion reference has no basis to supply one. Using the same arbitrary sample mass in every row makes it easier to isolate how concentration changes the arithmetic."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are IU and U-100 units interchangeable?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. An IU measures biological activity under a standard for a particular substance. The U-100 scale refers to volume. A table can convert a known volume to a position on that scale, but it cannot turn those marks into a biological activity value. For vitamin D specifically, use the IU to mcg calculator."
+          }
         }
       ]
     }
@@ -168,11 +201,16 @@
 <p>Check that the amount in the numerator and the concentration use the same mass units. Check that the volume in the calculation is in mL. Verify whether the value you copied represents the total in the vial, the concentration per mL, or a separate amount. Then run the result backward: multiply calculated volume by the concentration to confirm that you recover the starting mass.</p>
 <p>Another check is to compare rows by direction. At the same total mass, a larger final volume means a lower concentration and a larger volume for the same sample mass. At the same final volume, a larger total mass means a higher concentration and a smaller sample volume. If your results move in the opposite direction, revisit your inputs before relying on the numbers.</p>
 <h2>Frequently asked questions</h2>
-<p>Can I use the chart for a concentration outside the six examples? Use the formulas or the <a href="/peptide-dosage-calculator/">peptide dosage calculator</a> once you know the actual concentration. Avoid choosing the row that simply looks closest. A chart is convenient because its inputs are fixed; a calculator is useful precisely because the inputs can differ.</p>
-<p>Can I work backward from a U-100 mark? Yes, if you know the concentration. Divide the mark by 100 to get mL, then multiply by mg/mL. For example, 10 units is 0.10 mL. At 2.5 mg/mL, that is 0.25 mg.</p>
-<p>Can I use the chart for a blend? Only if the total mass and example mass refer to the same thing: either one component or the whole blend. Don't divide the blend's total mass by an amount for one component.</p>
-<p>Why not list example amounts by peptide name? A peptide name is not enough to determine an appropriate amount, and a conversion reference has no basis to supply one. Using the same arbitrary sample mass in every row makes it easier to isolate how concentration changes the arithmetic.</p>
-<p>Are IU and U-100 units interchangeable? No. An IU measures biological activity under a standard for a particular substance. The U-100 scale refers to volume. A table can convert a known volume to a position on that scale, but it cannot turn those marks into a biological activity value. For vitamin D specifically, use the <a href="/iu-to-mcg-calculator/">IU to mcg calculator</a>.</p>
+<h3>Can I use the chart for a concentration outside the six examples?</h3>
+<p>Use the formulas or the <a href="/peptide-dosage-calculator/">peptide dosage calculator</a> once you know the actual concentration. Avoid choosing the row that simply looks closest. A chart is convenient because its inputs are fixed; a calculator is useful precisely because the inputs can differ.</p>
+<h3>Can I work backward from a U-100 mark?</h3>
+<p>Yes, if you know the concentration. Divide the mark by 100 to get mL, then multiply by mg/mL. For example, 10 units is 0.10 mL. At 2.5 mg/mL, that is 0.25 mg.</p>
+<h3>Can I use the chart for a blend?</h3>
+<p>Only if the total mass and example mass refer to the same thing: either one component or the whole blend. Don't divide the blend's total mass by an amount for one component.</p>
+<h3>Why not list example amounts by peptide name?</h3>
+<p>A peptide name is not enough to determine an appropriate amount, and a conversion reference has no basis to supply one. Using the same arbitrary sample mass in every row makes it easier to isolate how concentration changes the arithmetic.</p>
+<h3>Are IU and U-100 units interchangeable?</h3>
+<p>No. An IU measures biological activity under a standard for a particular substance. The U-100 scale refers to volume. A table can convert a known volume to a position on that scale, but it cannot turn those marks into a biological activity value. For vitamin D specifically, use the <a href="/iu-to-mcg-calculator/">IU to mcg calculator</a>.</p>
 <h2>Which number should you carry into the next calculation?</h2>
 <p>If you are comparing strengths, carry forward the concentration with its unit, such as 2.5 mg/mL. If you are comparing the size of hypothetical portions, carry forward the mass with its unit, such as 0.25 mg. If you are checking the relationship between a scale and a volume, carry forward the volume in mL. Keeping the intermediate result labeled helps prevent a reading from one column from being pasted into another as though it described the same quantity.</p>
 <p>For a quick record, write down the source of the inputs, the assumed final volume, the mass used in the example, and the units for every result. That short record makes the arithmetic reproducible when someone else checks it or when you return to it later.</p>

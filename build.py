@@ -68,6 +68,12 @@ PAGES = [
         "priority": "0.8",
         "updated": "2026-11-30",
         "medical_reviewer": False,
+        "app": "Tirzepatide Dosage Calculator",
+        "features": [
+            "Convert a labeled tirzepatide amount between mg and mcg",
+            "Find a volume in mL from a labeled concentration",
+            "Compare labeled single-dose strengths",
+        ],
         "image": "tirzepatide-peptide-calculator.png",
         "script": "reference-conversions.js",
     },
@@ -91,6 +97,13 @@ PAGES = [
         "priority": "0.8",
         "updated": "2026-11-30",
         "medical_reviewer": False,
+        "app": "IU to mcg Calculator",
+        "category": "EducationalApplication",
+        "features": [
+            "Convert vitamin D between IU and mcg",
+            "Reference FDA label factors for vitamins A and E",
+            "Use another verified conversion factor",
+        ],
         "image": "iu-to-mcg-calculator.png",
         "script": "reference-conversions.js",
     },
@@ -384,6 +397,7 @@ TEMPLATE = """<!doctype html>
 <meta property="og:url" content="{url}">
 {social_image}
 <meta name="theme-color" content="#0b7a75">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/style.css?v={css_v}">
 <script type="application/ld+json">
@@ -458,6 +472,9 @@ def syringe_svg(units, capacity=100):
 def faq_items(body):
     sec = re.search(r'<section[^>]*id="faq"[^>]*>(.*?)</section>', body, re.S)
     if not sec:
+        sec = re.search(r"<h2[^>]*>(?:Frequently asked|Common) questions</h2>(.*?)(?=<h2|</article>|</section>|\Z)",
+                        body, re.S | re.I)
+    if not sec:
         return []
     pairs = re.findall(r"<h3>(.*?)</h3>\s*((?:<p>.*?</p>\s*)+)", sec.group(1), re.S)
     return [(strip_tags(q), strip_tags(a)) for q, a in pairs]
@@ -470,17 +487,13 @@ def build_schema(page, body, url):
         "name": SITE_NAME, "alternateName": SITE_ALT,
         "url": SITE_URL + "/",
         "logo": {"@type": "ImageObject", "url": SITE_URL + "/assets/img/favicon.svg"},
-        "sameAs": [p[0] for p in PARTNERS if isinstance(p, tuple)],
+        # Only listing pages about this product, not directory home pages.
+        "sameAs": [p[0] for p in PARTNERS if isinstance(p, tuple) and "peptide" in p[0].lower()],
     }
     graph = [org, {
         "@type": "WebSite", "@id": SITE_URL + "/#website",
         "url": SITE_URL + "/", "name": SITE_NAME, "alternateName": SITE_ALT,
         "inLanguage": "en", "publisher": {"@id": org_id},
-        "potentialAction": {
-            "@type": "SearchAction",
-            "target": {"@type": "EntryPoint", "urlTemplate": SITE_URL + "/?q={search_term_string}"},
-            "query-input": "required name=search_term_string",
-        },
     }]
     page_node = {
         "@type": "WebPage", "@id": url + "#webpage", "url": url, "name": page["title"],
@@ -554,7 +567,9 @@ def asset_version(name):
     return hashlib.md5((ROOT / "assets" / name).read_bytes()).hexdigest()[:8]
 
 
-# Partner badges, shown in one horizontal row in the home-page footer only.
+# Directory badges. The full list is rendered on /partners/; the home-page
+# footer keeps only the hosts in HOME_BADGES.
+HOME_BADGES = ("fazier.com", "toolfame.com", "launchigniter.com", "goodsaas.xyz")
 PARTNERS = [
     ('https://smollaunch.com', 'https://smollaunch.com/badges/featured.svg',
      'Peptide Calculator \u2014 Featured on Smol Launch', 250, 60),
@@ -605,9 +620,12 @@ PARTNERS = [
 ]
 
 
-def partners_html():
+def partners_html(home=False):
     links = []
     for partner in PARTNERS:
+        href = partner if isinstance(partner, str) else partner[0]
+        if home and not any("//" + host in href or "//www." + host in href for host in HOME_BADGES):
+            continue
         if isinstance(partner, str):
             links.append("      " + partner)
             continue
@@ -622,10 +640,17 @@ def partners_html():
     return '    <div class="partners" aria-label="Partners">\n%s\n    </div>' % "\n".join(links)
 
 
+def social_image_name(page):
+    """Explicit image, else the one scripts/social_images.py generated for the path."""
+    name = page.get("image") or (page["path"].strip("/").replace("/", "-") or "home") + ".png"
+    return name if (ROOT / "assets" / "img" / "social" / name).exists() else None
+
+
 def social_image(page):
-    if not page.get("image"):
+    name = social_image_name(page)
+    if not name:
         return '<meta name="twitter:card" content="summary">'
-    src = "%s/assets/img/social/%s" % (SITE_URL, page["image"])
+    src = "%s/assets/img/social/%s" % (SITE_URL, name)
     return ('<meta property="og:image" content="%s">\n'
             '<meta property="og:image:width" content="1200">\n'
             '<meta property="og:image:height" content="630">\n'
@@ -635,6 +660,7 @@ def social_image(page):
 def render(page):
     body = (SRC / page["src"]).read_text(encoding="utf-8")
     body = re.sub(r"\{\{SYRINGE (\d+(?:\.\d+)?)\}\}", lambda m: syringe_svg(float(m.group(1))), body)
+    body = body.replace("{{PARTNERS}}", partners_html())
     url = SITE_URL + page["path"]
     calculator_groups = "\n".join(
         '          <div class="nav-group"><h2>%s</h2>%s</div>' % (
@@ -665,7 +691,7 @@ def render(page):
         url=url, site_name=SITE_NAME, og_type="article" if page.get("article") else "website",
         schema=build_schema(page, body, url), nav=nav,
         crumbs=crumbs, body=body.strip(), updated=page.get("updated", UPDATED),
-        partners=partners_html() if page["path"] == "/" else "", css_v=asset_version("style.css"),
+        partners=partners_html(home=True) if page["path"] == "/" else "", css_v=asset_version("style.css"),
         script=('<script type="module" src="/assets/mass-volume.js?v=%s"></script>' % asset_version("mass-volume.js")
                 if page["path"] == "/mg-to-ml-calculator/" else
                 '<script type="module" src="/assets/bac-water.mjs?v=%s"></script>' % asset_version("bac-water.mjs")
@@ -688,6 +714,7 @@ def main():
     (DIST / "robots.txt").write_text(
         "User-agent: *\nAllow: /\n\nSitemap: %s/sitemap.xml\n" % SITE_URL, encoding="utf-8")
     (DIST / (INDEXNOW_KEY + ".txt")).write_text(INDEXNOW_KEY, encoding="utf-8")
+    shutil.copyfile(ROOT / "assets" / "img" / "favicon.ico", DIST / "favicon.ico")
     urls = "".join(
         "  <url><loc>%s%s</loc><lastmod>%s</lastmod><priority>%s</priority></url>\n"
         % (SITE_URL, p["path"], p.get("updated", UPDATED), p["priority"]) for p in PAGES)

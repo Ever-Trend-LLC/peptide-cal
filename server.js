@@ -76,6 +76,9 @@ const server = http.createServer((req, res) => {
     return res.end();
   }
 
+  // /foo/index.html duplicates /foo/; keep one URL per page
+  if (pathname.endsWith("/index.html")) return redirect(res, pathname.slice(0, -10) + url.search);
+
   let file = path.normalize(path.join(ROOT, pathname));
   if (file !== ROOT && !file.startsWith(ROOT + path.sep)) {
     res.writeHead(403);

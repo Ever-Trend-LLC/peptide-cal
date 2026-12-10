@@ -157,3 +157,6 @@ th { background: var(--surface-2); font-weight: 600; }
 .nav-menu-panel { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 @media (max-width: 1000px) { .nav-menu-panel { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 700px) { .nav-menu-panel { grid-template-columns: 1fr; } }
+.content .partners { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 12px 0; }
+.content .partners a { display: flex; align-items: center; }
+.content .partners img { display: block; width: auto; height: 40px; object-fit: contain; }

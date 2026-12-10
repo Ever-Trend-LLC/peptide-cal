@@ -17,8 +17,9 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0b7a75">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/style.css?v=a5d15606">
+<link rel="stylesheet" href="/assets/style.css?v=3f61d0a4">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -34,19 +35,13 @@
         "url": "https://peptidecalculatorpro.org/assets/img/favicon.svg"
       },
       "sameAs": [
-        "https://smollaunch.com",
         "https://fazier.com/launches/peptidecalculatorpro.org",
-        "https://twelve.tools",
         "https://unitelist.com/product/peptidecalculatorpro",
-        "https://www.freeai.run",
         "https://findly.tools/peptide-calculator-pro?utm_source=peptide-calculator-pro",
-        "https://saascity.io",
         "https://newname.ai/badge?ref=peptide-calculator-pro",
-        "https://prolaunch.net",
         "https://shinylaunch.com/product/peptidecalculatorpro",
         "https://thekeytools.com/ai/peptidecalculatorpro",
         "https://devhub.best/projects/peptide-calculator?utm_source=badge",
-        "https://dododirectory.com",
         "https://huntfortools.com/tool/peptidecalculatorpro",
         "https://productwing.com/product/peptidecalculatorpro",
         "https://indielineup.com/product/peptide-calculator?ref=badge",
@@ -62,14 +57,6 @@
       "inLanguage": "en",
       "publisher": {
         "@id": "https://peptidecalculatorpro.org/#organization"
-      },
-      "potentialAction": {
-        "@type": "SearchAction",
-        "target": {
-          "@type": "EntryPoint",
-          "urlTemplate": "https://peptidecalculatorpro.org/?q={search_term_string}"
-        },
-        "query-input": "required name=search_term_string"
       }
     },
     {
@@ -89,9 +76,36 @@
       "publisher": {
         "@id": "https://peptidecalculatorpro.org/#organization"
       },
+      "mainEntity": {
+        "@id": "https://peptidecalculatorpro.org/tirzepatide-peptide-calculator/#app"
+      },
       "breadcrumb": {
         "@id": "https://peptidecalculatorpro.org/tirzepatide-peptide-calculator/#breadcrumb"
       }
+    },
+    {
+      "@type": "WebApplication",
+      "@id": "https://peptidecalculatorpro.org/tirzepatide-peptide-calculator/#app",
+      "name": "Tirzepatide Dosage Calculator",
+      "url": "https://peptidecalculatorpro.org/tirzepatide-peptide-calculator/",
+      "applicationCategory": "HealthApplication",
+      "operatingSystem": "Any (web browser)",
+      "browserRequirements": "Requires JavaScript for live recalculation",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "description": "Convert tirzepatide from mg to mcg, find a volume in mL from a labeled concentration, and compare Mounjaro single-dose strengths.",
+      "provider": {
+        "@id": "https://peptidecalculatorpro.org/#organization"
+      },
+      "featureList": [
+        "Convert a labeled tirzepatide amount between mg and mcg",
+        "Find a volume in mL from a labeled concentration",
+        "Compare labeled single-dose strengths"
+      ]
     },
     {
       "@type": "BreadcrumbList",
@@ -108,6 +122,44 @@
           "position": 2,
           "name": "Tirzepatide Dosage Calculator",
           "item": "https://peptidecalculatorpro.org/tirzepatide-peptide-calculator/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://peptidecalculatorpro.org/tirzepatide-peptide-calculator/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is mcg the same as µg?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Both abbreviate microgram. The spelling mcg is common in English-language medication instructions. The prefix micro marks a smaller unit than milli: one microgram is one thousandth of one milligram."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does the calculator determine my tirzepatide dose?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. It only converts the values you enter. It does not use your health history, treatment indication, medication schedule, or product device. For treatment decisions, use instructions from the prescribing professional."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I use the single-dose table for a multidose device?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. A multidose presentation can list total mass and total volume as well as the amount per labeled dose. Check the product-specific instructions rather than treating the single-dose table as a general vial reference."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What if a package uses a number I cannot identify?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Keep the units and any slash expression alongside the number when you write it down. That context helps distinguish a labeled amount such as mg from a concentration such as mg/mL. Ask the pharmacist to confirm the interpretation if anything remains unclear."
+          }
         }
       ]
     }
@@ -180,10 +232,14 @@
 <p>Example 2: A package lists 12.5 mg in 0.5 mL. The mass is 12,500 mcg, while the concentration is 25 mg/mL. Both statements describe the same labeled presentation in different ways. They are not interchangeable entries in a calculation: one represents the total amount for that labeled presentation, and the other represents an amount per milliliter.</p>
 <p>Example 3: You see 10 mg on one label and 10 mg/mL on another. The first number is an amount; the second is an amount per unit volume. A direct comparison cannot tell you whether the containers contain the same mass. Look for the full mass and volume statements or ask the pharmacist to interpret the labels.</p>
 <h2>Frequently asked questions</h2>
-<p>Is mcg the same as µg? Yes. Both abbreviate microgram. The spelling mcg is common in English-language medication instructions. The prefix micro marks a smaller unit than milli: one microgram is one thousandth of one milligram.</p>
-<p>Does the calculator determine my tirzepatide dose? No. It only converts the values you enter. It does not use your health history, treatment indication, medication schedule, or product device. For treatment decisions, use instructions from the prescribing professional.</p>
-<p>Can I use the single-dose table for a multidose device? No. A multidose presentation can list total mass and total volume as well as the amount per labeled dose. Check the product-specific instructions rather than treating the single-dose table as a general vial reference.</p>
-<p>What if a package uses a number I cannot identify? Keep the units and any slash expression alongside the number when you write it down. That context helps distinguish a labeled amount such as mg from a concentration such as mg/mL. Ask the pharmacist to confirm the interpretation if anything remains unclear.</p>
+<h3>Is mcg the same as µg?</h3>
+<p>Yes. Both abbreviate microgram. The spelling mcg is common in English-language medication instructions. The prefix micro marks a smaller unit than milli: one microgram is one thousandth of one milligram.</p>
+<h3>Does the calculator determine my tirzepatide dose?</h3>
+<p>No. It only converts the values you enter. It does not use your health history, treatment indication, medication schedule, or product device. For treatment decisions, use instructions from the prescribing professional.</p>
+<h3>Can I use the single-dose table for a multidose device?</h3>
+<p>No. A multidose presentation can list total mass and total volume as well as the amount per labeled dose. Check the product-specific instructions rather than treating the single-dose table as a general vial reference.</p>
+<h3>What if a package uses a number I cannot identify?</h3>
+<p>Keep the units and any slash expression alongside the number when you write it down. That context helps distinguish a labeled amount such as mg from a concentration such as mg/mL. Ask the pharmacist to confirm the interpretation if anything remains unclear.</p>
 <h2>A checklist before you compare two tirzepatide amounts</h2>
 <p>First, identify exactly where each number came from. A prescription may state an intended dose, while the pharmacy label or manufacturer carton may describe the supplied presentation. Second, copy each number together with its unit and any volume following a slash. Third, decide whether you are comparing masses or concentrations. Convert between mg and mcg only after making that distinction.</p>
 <p>Finally, check whether the products are the same presentation. If one uses a single-dose container and another uses a multidose device, a match in labeled mass does not make their instructions interchangeable. If the numbers still do not match after you align the units, leave the result unresolved and ask the dispensing pharmacist to review both labels. The converter is useful for spotting a unit difference; it cannot explain a product substitution or a change to your prescription.</p>

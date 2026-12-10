@@ -31,6 +31,7 @@ Everything runs client-side. No accounts, no uploaded data, no backend.
 | Doses per vial guide | `/blog/how-many-doses-per-vial/` | `src/blog-how-many-doses-per-vial.html` |
 | Partners | `/partners/` | `src/partners.html` |
 | About | `/about/` | `src/about.html` |
+| Contact | `/contact/` | `src/contact.html` |
 | Medical disclaimer | `/disclaimer/` | `src/disclaimer.html` |
 | Privacy policy | `/privacy/` | `src/privacy.html` |
 

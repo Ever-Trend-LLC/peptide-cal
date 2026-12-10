@@ -17,6 +17,7 @@ from pathlib import Path
 SITE_URL = "https://peptidecalculatorpro.org"   # <- your production domain, no trailing slash
 SITE_NAME = "Peptide Calculator Pro"
 SITE_ALT = "Peptide Calculator"
+CONTACT_EMAIL = "support@peptidecalculatorpro.org"
 UPDATED = "2026-10-03"
 # Public IndexNow ownership key, served at /<key>.txt. Not a secret.
 INDEXNOW_KEY = "2fa8a68f17596018cb0c33e761fd5f3e"
@@ -366,6 +367,15 @@ PAGES = [
         "priority": "0.3",
     },
     {
+        "path": "/contact/", "src": "contact.html", "crumb": "Contact",
+        "title": "Contact | Peptide Calculator",
+        "description": ("Report a calculation error, a broken page or a correction to a guide. "
+                        "Email the Peptide Calculator team at support@peptidecalculatorpro.org."),
+        "updated": "2026-12-10",
+        "medical_reviewer": False,
+        "priority": "0.3",
+    },
+    {
         "path": "/disclaimer/", "src": "disclaimer.html", "crumb": "Medical Disclaimer",
         "title": "Medical Disclaimer | Peptide Calculator",
         "description": ("Peptide Calculator provides arithmetic for educational purposes only. It is not "
@@ -427,6 +437,7 @@ TEMPLATE = """<!doctype html>
       <a href="/peptide-molecular-weight-calculator/">Molecular Weight</a>
       <a href="/blog/">Blog</a>
       <a href="/about/">About</a>
+      <a href="/contact/">Contact</a>
       <a href="/disclaimer/">Medical Disclaimer</a>
       <a href="/privacy/">Privacy</a>
       <a href="/partners/">Partners</a>
@@ -487,6 +498,9 @@ def build_schema(page, body, url):
         "name": SITE_NAME, "alternateName": SITE_ALT,
         "url": SITE_URL + "/",
         "logo": {"@type": "ImageObject", "url": SITE_URL + "/assets/img/favicon.svg"},
+        "email": CONTACT_EMAIL,
+        "contactPoint": {"@type": "ContactPoint", "contactType": "customer support",
+                         "email": CONTACT_EMAIL, "url": SITE_URL + "/contact/"},
         # Only listing pages about this product, not directory home pages.
         "sameAs": [p[0] for p in PARTNERS if isinstance(p, tuple) and "peptide" in p[0].lower()],
     }

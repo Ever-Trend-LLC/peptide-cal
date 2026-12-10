@@ -49,7 +49,7 @@ assets/         shared CSS, JS, images
 dist/           generated output, committed to the repo
 ts/             TypeScript source for the BAC water calculator
 tests/          node --test specs for shared calculation logic
-docs/           backlink plan and outreach notes
+docs/           SEO audit, 90-day plan, backlink plan and outreach notes
 app/            Capacitor wrapper for the Android build (not part of the site)
 ```
 
@@ -84,5 +84,6 @@ Redirect `www` to the apex domain with a 301 and keep trailing slashes on URLs.
 ## SEO notes
 
 - [docs/backlink-plan.md](docs/backlink-plan.md) tracks the off-site plan: target lists, executed outreach, anchor-text matrix and acceptance criteria.
+- [docs/seo-audit-90-day-plan.md](docs/seo-audit-90-day-plan.md) records the on-site SEO audit (2026-12-10) and the 90-day plan with progress checkboxes.
 - Each calculator page owns one primary keyword. The home page targets `peptide calculator`, the dosage page `peptide dosage calculator`, the reconstitution page `peptide reconstitution calculator`; the BAC water and mg-to-mL pages stay narrow so they do not compete with them.
 - Health content is YMYL: copy explains measurement and conversion, not dosing advice, and carries the disclaimer.

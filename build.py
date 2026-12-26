@@ -413,6 +413,7 @@ TEMPLATE = """<!doctype html>
 <script type="application/ld+json">
 {schema}
 </script>
+  <script defer src="https://stats.anysites.app/script.js" data-website-id="4a25f409-b62c-476e-9ca9-31fe31827b7e"></script>
 </head>
 <body>
 <header class="site-header">
